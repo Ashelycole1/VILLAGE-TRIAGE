@@ -1,0 +1,13 @@
+{
+  "name": "VillageTriage Audio",
+  "short_name": "VillageTriage",
+  "description": "Offline-first CHW triage + Gemini hospital copilot",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

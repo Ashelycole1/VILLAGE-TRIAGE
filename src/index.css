@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  --color-surface: #f8fafc;
+  --color-ink: #0b1220;
+  --color-brand: #0f766e;
+  --color-brand-ink: #0b5a54;
+  --color-brand-tint: #ccfbf1;
+
+  --color-red: #dc2626;
+  --color-red-tint: #fee2e2;
+  --color-yellow: #d97706;
+  --color-yellow-tint: #fef3c7;
+  --color-green: #16a34a;
+  --color-green-tint: #dcfce7;
+
+  --color-gem: #4f46e5;
+  --color-gem-tint: #eef2ff;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+body {
+  @apply bg-surface text-ink antialiased font-sans;
+}
+.dark body,
+body:where(.dark *) {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+/* Card: crisp edge that survives direct sunlight. */
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-[0_1px_0_rgba(15,23,42,.04)] dark:border-slate-800 dark:bg-slate-900;
+}
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-ink;
+}
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800;
+}
+@utility btn-gem {
+  @apply btn text-white bg-[linear-gradient(110deg,#4f46e5,#0f766e)] hover:brightness-110 shadow-[0_6px_20px_-8px_rgba(79,70,229,.7)];
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition select-none;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-slate-700 dark:bg-slate-950;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  100% { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+}
+.pulse-red { animation: pulse-ring 1.4s ease-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(148,163,184,.12) 25%, rgba(99,102,241,.22) 50%, rgba(148,163,184,.12) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.slide-in { animation: slide-in .35s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-red, .shimmer, .slide-in { animation: none; }
+}
+
+@media print {
+  header, nav, .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
